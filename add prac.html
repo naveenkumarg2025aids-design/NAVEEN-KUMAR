@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart QR Meal Pass</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        #header {
+            background-color: lime;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: darkgreen;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        #section {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        article {
+            border: 1px solid #ccc;
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            width: 200px;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+        }
+
+        button {
+            background-color: lime;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #footer {
+            background-color: lime;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+
+    <script>
+        
+        let totalItems = 0;
+
+        
+        function addToCart(mealName) {
+            
+            totalItems = totalItems + 1;
+
+            
+            document.getElementById('count-display').innerText = totalItems;
+
+            
+            alert(mealName + " added! Total items: " + totalItems);
+        }
+    </script>
+</head>
+<body>
+
+    <header id="header">
+        <h1>Smart QR Based Meal Pass System</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            
+            <a href="#">Cart (<span id="count-display">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="section">
+            <h1>THE MEALS AVAILABLE</h1>
+            
+            <article>
+                <img src="https://via.placeholder.com/150?text=Biryani" alt="Biryani QR">
+                <p><strong>BIRYANI</strong><br>Rs. 450</p>
+                <button onclick="addToCart('Biryani')">Buy</button>
+            </article>
+
+            <article>
+                <img src="https://via.placeholder.com/150?text=Rice" alt="Rice QR">
+                <p><strong>RICE</strong><br>Rs. 150</p>
+                <button onclick="addToCart('Rice')">Buy</button>
+            </article>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>&copy; All terms and conditions apply</p>
+    </footer>
+
+</body>
+</html>
